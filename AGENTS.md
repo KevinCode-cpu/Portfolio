@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio static and single-page; use hash anchors for sections and the existing TanStack Start shell for hosting compatibility.
+- Centralize personal links, skills, projects and resume descriptors in src/data/portfolio.ts so content remains consistent.
+- Keep portfolio presentation and interactions in src/components/portfolio; use Motion and reduced-motion-aware transitions.
+- Store image media as CDN asset pointers and never substitute generated portraits or invented resumes.
