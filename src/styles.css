@@ -269,7 +269,7 @@ h4 {
   color: var(--primary);
 }
 .wordmark-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.3px;
 }
@@ -278,7 +278,7 @@ h4 {
   gap: 28px;
 }
 .desktop-nav a {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted-foreground);
   position: relative;
   transition: color 0.2s;
@@ -331,7 +331,7 @@ h4 {
   align-items: center;
 }
 .availability {
-  font-size: 10px;
+  font-size: 11px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -349,7 +349,7 @@ h4 {
   animation: breathe 3s infinite;
 }
 .hero-intro {
-  font: 10px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 2.5px;
   color: var(--muted-foreground);
   margin-bottom: 17px;
@@ -374,7 +374,7 @@ h1 {
   display: none;
 }
 .hero-description {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted-foreground);
   line-height: 1.9;
   max-width: 416px;
@@ -395,7 +395,7 @@ h1 {
   justify-content: center;
   gap: 17px;
   padding: 15px 19px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   border-radius: 4px;
   transition:
@@ -445,7 +445,7 @@ h1 {
 .resume-panel-label {
   display: block;
   padding: 8px 10px 10px;
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1.4px;
   color: var(--muted-foreground);
 }
@@ -499,12 +499,12 @@ h1 {
 }
 .resume-option-text strong {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.2px;
 }
 .resume-option-text span {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--muted-foreground);
 }
@@ -555,7 +555,7 @@ h1 {
   color: var(--primary);
 }
 .hero-socials > span:last-child {
-  font: 9px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1.2px;
 }
 .social-divider {
@@ -598,11 +598,11 @@ h1 {
   align-items: center;
 }
 .portrait-caption > span:first-child {
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1px;
 }
 .portrait-caption > span:last-child {
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -628,12 +628,12 @@ h1 {
   border-radius: 4px;
 }
 .photo-note > div {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.7;
 }
 .photo-note > div > span {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
   font-weight: 400;
 }
@@ -642,7 +642,7 @@ h1 {
   right: -45px;
   top: 70px;
   writing-mode: vertical-rl;
-  font: 9px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 2px;
   color: var(--muted-foreground);
 }
@@ -654,7 +654,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   color: var(--muted-foreground);
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1.5px;
 }
 .hero-bottom a {
@@ -672,7 +672,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 35px;
-  font: 10px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1.4px;
   white-space: nowrap;
 }
@@ -687,7 +687,7 @@ h1 {
   display: flex;
   gap: 15px;
   align-items: center;
-  font: 9px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1.8px;
   color: var(--muted-foreground);
   margin-bottom: 20px;
@@ -704,7 +704,7 @@ h2 {
 .section-heading > p {
   margin-top: 17px;
   max-width: 520px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -726,13 +726,13 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted-foreground);
   margin-top: 22px;
 }
 .about-body p {
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   margin-bottom: 15px;
 }
@@ -760,8 +760,8 @@ h2 {
 }
 .stats > div > span {
   display: block;
-  font: 8px var(--font-mono);
-  letter-spacing: 1.2px;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.6px;
   margin-top: 8px;
   color: var(--muted-foreground);
 }
@@ -774,7 +774,7 @@ h2 {
 }
 .stats-note p {
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 .skills-section,
@@ -800,7 +800,7 @@ h2 {
   flex-shrink: 0;
 }
 .skill-title h3 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -809,7 +809,7 @@ h2 {
   flex-wrap: wrap;
   gap: 8px 20px;
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .skill-items > span {
@@ -845,17 +845,17 @@ h2 {
   padding: 19px 22px;
 }
 .art-topline {
-  font: 9px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1px;
   color: var(--muted-foreground);
 }
 .art-bottomline > span:first-child {
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: 15px;
+  font-size: 16px;
 }
 .art-bottomline > span:last-child {
-  font: 7px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1px;
   color: var(--muted-foreground);
 }
@@ -877,10 +877,10 @@ h2 {
   align-items: center;
   gap: 15px;
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 14px;
 }
 .project-category {
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   color: var(--primary);
   text-transform: uppercase;
   line-height: 1.7;
@@ -907,7 +907,7 @@ h2 {
 }
 .project-copy > p {
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.85;
   margin-top: 15px;
 }
@@ -918,7 +918,7 @@ h2 {
 }
 .project-copy li {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
   padding-left: 14px;
   position: relative;
@@ -939,9 +939,9 @@ h2 {
   gap: 6px;
 }
 .tech-badges span {
-  padding: 5px 8px;
+  padding: 6px 9px;
   border: 1px solid var(--border);
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   border-radius: 3px;
   color: var(--muted-foreground);
   transition: border-color 0.2s;
@@ -955,7 +955,7 @@ h2 {
   gap: 24px;
   margin-top: 22px;
   border-bottom: 1px solid var(--foreground);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   padding-bottom: 7px;
 }
@@ -995,7 +995,7 @@ a svg {
   box-shadow: 0 0 0 5px var(--secondary);
 }
 .timeline-date {
-  font: 9px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 0.8px;
   color: var(--muted-foreground);
   display: flex;
@@ -1003,8 +1003,8 @@ a svg {
   gap: 17px;
 }
 .status-tag {
-  font-size: 7px;
-  padding: 4px 7px;
+  font-size: 11px;
+  padding: 5px 9px;
   border: 1px solid var(--border);
   color: var(--primary);
 }
@@ -1015,7 +1015,7 @@ a svg {
   margin-block: 15px 12px;
 }
 .timeline-item p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.85;
 }
 .education-meta {
@@ -1023,7 +1023,7 @@ a svg {
   flex-wrap: wrap;
   gap: 15px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 15px;
 }
 .achievements-section {
@@ -1056,7 +1056,7 @@ a svg {
   margin-top: 5px;
 }
 .achievement p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--muted-foreground);
   max-width: 370px;
@@ -1066,13 +1066,13 @@ a svg {
   display: inline-flex;
   gap: 17px;
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 22px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 8px;
 }
 .achievement-footnote {
-  font: 8px var(--font-mono);
+  font: 11px var(--font-mono);
   letter-spacing: 1px;
   color: var(--muted-foreground);
   display: block;
@@ -1114,7 +1114,7 @@ a svg {
 }
 .contact-bottom p {
   max-width: 370px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--muted-foreground);
 }
@@ -1137,7 +1137,7 @@ a svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .contact-socials a:hover {
@@ -1160,12 +1160,12 @@ a svg {
 }
 .site-footer p {
   margin-top: 7px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .site-footer > span,
 .back-top {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .back-top {
@@ -1208,7 +1208,7 @@ a svg {
   }
   .discipline-strip > div {
     gap: 20px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .about-grid {
     gap: 50px;
@@ -1258,7 +1258,7 @@ a svg {
     align-items: center;
     justify-content: space-between;
     padding: 13px 0;
-    font-size: 14px;
+    font-size: 15px;
     border-bottom: 1px solid var(--border);
   }
   .hero {
@@ -1274,22 +1274,22 @@ a svg {
     letter-spacing: -5px;
   }
   .availability {
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero-intro {
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero-role {
     font-size: 22px;
   }
   .hero-description {
-    font-size: 12px;
+    font-size: 15px;
   }
   .hero-buttons {
     gap: 9px;
   }
   .button {
-    font-size: 10px;
+    font-size: 12px;
     padding: 14px 16px;
     gap: 12px;
   }
@@ -1305,22 +1305,22 @@ a svg {
   }
   .photo-side-label {
     right: -30px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .hero-bottom {
-    font-size: 7px;
-    letter-spacing: 0.8px;
+    font-size: 11px;
+    letter-spacing: 0.6px;
   }
   .discipline-strip {
     padding: 19px 0;
-    overflow: hidden;
   }
   .discipline-strip > div {
-    width: max-content;
-    justify-content: flex-start;
-    gap: 22px;
-    padding-left: 20px;
-    font-size: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    padding-inline: 20px;
+    white-space: normal;
+    font-size: 11px;
   }
   .about-section,
   .projects-section,
@@ -1333,14 +1333,14 @@ a svg {
     letter-spacing: -1.4px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.1px;
   }
   .section-heading {
     margin-bottom: 32px;
   }
   .section-heading > p {
-    font-size: 12px;
+    font-size: 15px;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -1366,7 +1366,7 @@ a svg {
     letter-spacing: -1.5px;
   }
   .stats > div > span {
-    font-size: 6px;
+    font-size: 11px;
     letter-spacing: 0.2px;
     line-height: 1.7;
   }
@@ -1387,7 +1387,7 @@ a svg {
   }
   .skill-items {
     gap: 6px 16px;
-    font-size: 11px;
+    font-size: 14px;
     padding-left: 34px;
   }
   .project-showcase,
@@ -1409,10 +1409,10 @@ a svg {
     font-size: 16px;
   }
   .project-copy > p {
-    font-size: 12px;
+    font-size: 15px;
   }
   .project-copy li {
-    font-size: 11px;
+    font-size: 14px;
   }
   .art-topline,
   .art-bottomline {
