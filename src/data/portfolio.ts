@@ -1,12 +1,13 @@
 import sdeResume from "../assets/resume-SDE.asset.json";
 import aimlResume from "../assets/resume-AIML.asset.json";
-import combinedResume from "../assets/resume-AI_SDE.asset.json";
+
 export const socialLinks = [
   { name: "GitHub", url: "https://github.com/KevinCode-cpu" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/satyam-verma-750b78379" },
   { name: "LeetCode", url: "https://leetcode.com/u/satyam_vr/" },
   { name: "Email", url: "mailto:satyamvr33@gmail.com" },
 ];
+
 export const skills = [
   ["Programming Languages", "C++", "Python", "Java", "C", "JavaScript", "TypeScript"],
   [
@@ -76,6 +77,7 @@ export const skills = [
   ],
   ["Development Tools & Deployment", "Git", "GitHub", "Docker", "Render", "Vercel", "Postman"],
 ];
+
 export const projects = [
   {
     id: "propown",
@@ -208,29 +210,22 @@ export const projects = [
     alt: "Conceptual athlete exercising with skeletal pose landmarks and joint angle visualization",
   },
 ];
-export const resumes = [
+
+export const resumeOptions = [
   {
+    id: "sde",
     name: "Software Engineering",
-    label: "SDE",
-    description: "Software development, backend engineering & full stack development.",
-    projects: "Propown · LinkList · Jaadu",
-    file: "Satyam_SDE_resume.pdf",
+    tag: "SDE",
+    description: "Backend, full stack & software development roles.",
+    file: "Satyam_Verma_SDE_Resume.pdf",
     url: sdeResume.url,
   },
   {
-    name: "Artificial Intelligence & ML",
-    label: "AI / ML",
-    description: "Machine learning, computer vision & generative AI.",
-    projects: "Jaadu · DeProxy · FitBuddy",
-    file: "Satyam_AIML_resume.pdf",
+    id: "aiml",
+    name: "Artificial Intelligence & Machine Learning",
+    tag: "AIML",
+    description: "Machine learning, computer vision & generative AI roles.",
+    file: "Satyam_Verma_AIML_Resume.pdf",
     url: aimlResume.url,
-  },
-  {
-    name: "AI & Software Engineering",
-    label: "AI + SDE",
-    description: "Applied AI, generative AI & software engineering integration.",
-    projects: "Jaadu · DeProxy · Propown",
-    file: "Satyam_AI_SDE_resume.pdf",
-    url: combinedResume.url,
   },
 ];

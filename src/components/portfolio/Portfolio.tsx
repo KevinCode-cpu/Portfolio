@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useInView, animate } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useInView,
+  animate,
+} from "motion/react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -16,6 +24,7 @@ import {
   MapPin,
   FileText,
   Download,
+  ChevronDown,
   Sparkles,
   Terminal,
   Cpu,
@@ -26,7 +35,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import portrait from "../../assets/satyam-portrait.asset.json";
-import { projects, skills, socialLinks, resumes } from "../../data/portfolio";
+import { projects, skills, socialLinks, resumeOptions } from "../../data/portfolio";
 
 const nav = ["Home", "About", "Skills", "Projects", "Achievements", "Contact"];
 const icons = [Braces, Terminal, Cpu, Sparkles, Layers, Database, BookOpen, Wrench];
@@ -101,6 +110,166 @@ function SectionHeading({
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </Reveal>
+  );
+}
+function ResumeMenu() {
+  const [open, setOpen] = useState(false);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [placement, setPlacement] = useState<"up" | "down">("down");
+  const [offsetX, setOffsetX] = useState(0);
+  const [focusFirst, setFocusFirst] = useState(false);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: KeyboardEvent | PointerEvent) => {
+      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const rect = trigger.current?.getBoundingClientRect();
+      if (!rect) return;
+      const height = panel.current?.offsetHeight ?? 240;
+      const width = panel.current?.offsetWidth ?? 360;
+      setPlacement(window.innerHeight - rect.bottom < height + 24 ? "up" : "down");
+      const spill = rect.left + width - (window.innerWidth - 20);
+      setOffsetX(spill > 0 ? -spill : 0);
+    };
+    place();
+    const measured = requestAnimationFrame(place);
+    window.addEventListener("resize", place);
+    return () => {
+      cancelAnimationFrame(measured);
+      window.removeEventListener("resize", place);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.scrollIntoView({ block: "nearest" });
+  }, [open, placement]);
+
+  useEffect(() => {
+    if (!open || !focusFirst) return;
+    setFocusFirst(false);
+    focusOption(1);
+  }, [open, focusFirst]);
+
+  function focusOption(offset: number) {
+    const items = Array.from(
+      wrapper.current?.querySelectorAll<HTMLAnchorElement>(".resume-option-main") ?? [],
+    );
+    if (!items.length) return;
+    const current = items.indexOf(document.activeElement as HTMLAnchorElement);
+    const next = items[(current + offset + items.length) % items.length];
+    next?.focus();
+  }
+
+  return (
+    <div
+      className="resume-menu"
+      ref={wrapper}
+      onKeyDown={(event) => {
+        if (!open) return;
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          focusOption(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          focusOption(-1);
+        }
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        className="button outline-button resume-trigger"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="resume-options"
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setOpen(true);
+            setFocusFirst(true);
+          }
+        }}
+      >
+        Resume
+        <motion.span
+          className="resume-caret"
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ChevronDown size={16} />
+        </motion.span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="resume-options"
+            ref={panel}
+            className={`resume-panel resume-panel-${placement}`}
+            style={{ left: offsetX }}
+            role="group"
+            aria-label="Resume options"
+            initial={{ opacity: 0, y: placement === "up" ? 10 : -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: placement === "up" ? 10 : -10, scale: 0.98 }}
+            transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="resume-panel-label">CHOOSE A RESUME</span>
+            {resumeOptions.map((resume) => (
+              <div className="resume-option" key={resume.id}>
+                <a
+                  className="resume-option-main"
+                  href={resume.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="resume-option-icon">
+                    <FileText size={18} />
+                  </span>
+                  <span className="resume-option-text">
+                    <strong>{resume.name}</strong>
+                    <span>{resume.description}</span>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </a>
+                <a
+                  className="resume-option-download"
+                  href={resume.url}
+                  download={resume.file}
+                  aria-label={`Download ${resume.name} resume as PDF`}
+                  onClick={() => setOpen(false)}
+                >
+                  <Download size={15} />
+                </a>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 export default function Portfolio() {
@@ -246,10 +415,7 @@ export default function Portfolio() {
                   Explore My Work
                   <ArrowUpRight size={18} />
                 </a>
-                <a className="button outline-button" href="#resumes">
-                  View Resumes
-                  <FileText size={17} />
-                </a>
+                <ResumeMenu />
               </div>
               <div className="hero-socials">
                 {socialLinks.map((link, i) => {
@@ -543,52 +709,10 @@ export default function Portfolio() {
             </Reveal>
           </div>
         </section>
-        <section id="resumes" className="resumes-section">
-          <div className="section-wrap">
-            <SectionHeading
-              number="06"
-              label="A CLOSER LOOK"
-              title="One journey. Three specializations."
-              text="Choose the perspective that fits your opportunity."
-            />
-            <div className="resume-grid">
-              {resumes.map((resume) => (
-                <Reveal className="resume" key={resume.label}>
-                  <div className="resume-top">
-                    <FileText size={25} />
-                    <span>{resume.label}</span>
-                  </div>
-                  <h3>{resume.name}</h3>
-                  <p>{resume.description}</p>
-                  <div className="resume-projects">{resume.projects}</div>
-                  <div className="resume-actions">
-                    <a
-                      href={resume.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${resume.name} resume`}
-                    >
-                      View Resume
-                      <ArrowUpRight size={16} />
-                    </a>
-                    <a
-                      href={resume.url}
-                      download={resume.file}
-                      aria-label={`Download ${resume.name} PDF`}
-                    >
-                      <Download size={17} /> PDF
-                    </a>
-                  </div>
-                  <span className="resume-pending">PDF DOCUMENT · VIEW OR DOWNLOAD</span>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
         <section id="contact" className="section-wrap contact-section">
           <Reveal>
             <div className="eyebrow">
-              <span>07</span> WHAT'S NEXT?
+              <span>06</span> WHAT'S NEXT?
             </div>
             <div className="contact-heading">
               <h2>
