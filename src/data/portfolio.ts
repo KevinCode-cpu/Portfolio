@@ -82,7 +82,7 @@ export const projects = [
   {
     id: "propown",
     name: "Propown",
-    title: "A better way to find your place.",
+    title: "A better way to buy or sell property",
     category: "Full Stack Development · Geospatial Engineering",
     description:
       "A location-based land marketplace connecting buyers directly with landowners. Built to make property discovery, negotiation and communication simpler.",
@@ -108,7 +108,7 @@ export const projects = [
   {
     id: "jaadu",
     name: "Jaadu",
-    title: "Knowledge, connected intelligently.",
+    title: "Agentic AI RAG System",
     category: "Generative AI · Agentic AI · NLP",
     description:
       "An enterprise IT support assistant that retrieves organizational knowledge, evaluates evidence and generates grounded responses with citations.",
