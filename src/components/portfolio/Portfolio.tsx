@@ -39,21 +39,12 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import portrait from "../../assets/satyam-portrait.asset.json";
 import { projects, skills, socialLinks, resumeOptions } from "../../data/portfolio";
 
 const nav = ["Home", "About", "Skills", "Projects", "Achievements", "Contact"];
 const email = "satyamvr33@gmail.com";
 const icons = [Braces, Terminal, Cpu, Sparkles, Layers, Database, BookOpen, Wrench];
 const socialIcons = [Github, Linkedin, Code2, Mail];
-const illustrations = import.meta.glob<{ default: { url: string } }>(
-  "../../assets/*-illustration.asset.json",
-  { eager: true },
-);
-function illustration(id: string) {
-  return illustrations[`../../assets/${id}-illustration.asset.json`]?.default.url;
-}
-
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const maskEase: [number, number, number, number] = [0.77, 0, 0.18, 1];
 const rise: Variants = {
@@ -419,7 +410,7 @@ function ProjectShowcase({
   const { scrollYProgress } = useScroll({ target: art, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-4.5%", "4.5%"]);
   const flip = index % 2 === 1;
-  const src = illustration(project.id);
+  const src = project.image;
   const mask: Variants = {
     hidden: { clipPath: flip ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
     show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.15, ease: maskEase } },
@@ -901,7 +892,7 @@ export default function Portfolio() {
               <motion.img
                 data-rv
                 ref={portraitRef}
-                src={portrait.url}
+                src="/images/satyam-portrait.jpeg"
                 width={768}
                 height={1536}
                 fetchPriority="high"

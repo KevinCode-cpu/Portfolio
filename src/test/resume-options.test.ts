@@ -1,10 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { resumeOptions } from "@/data/portfolio";
 
-const assetsDir = resolve(__dirname, "../assets");
+const resumesDir = resolve(__dirname, "../../public/resumes");
 
 describe("Resume options", () => {
   it("offers exactly the SDE and AIML resumes", () => {
@@ -16,16 +16,14 @@ describe("Resume options", () => {
 
   it("links every option to a resume asset that actually exists", () => {
     for (const option of resumeOptions) {
-      const [, , , assetId, filename] = option.url.split("/");
-      expect(filename).toBe(option.file);
-      const pointer = resolve(assetsDir, `resume-${option.tag}.asset.json`);
-      expect(existsSync(pointer)).toBe(true);
-      expect(JSON.parse(readFileSync(pointer, "utf8")).asset_id).toBe(assetId);
+      expect(option.url).toBe(`/resumes/${option.file}`);
+      const pdf = readFileSync(resolve(resumesDir, option.file));
+      expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
     }
   });
 
   it("keeps the AI-SDE resume out of the portfolio", () => {
     expect(resumeOptions.some((option) => option.file.includes("AI_SDE"))).toBe(false);
-    expect(existsSync(resolve(assetsDir, "resume-AI_SDE.asset.json"))).toBe(false);
+    expect(readdirSync(resumesDir).some((file) => file.includes("AI_SDE"))).toBe(false);
   });
 });

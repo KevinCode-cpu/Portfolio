@@ -1,6 +1,3 @@
-import sdeResume from "../assets/resume-SDE.asset.json";
-import aimlResume from "../assets/resume-AIML.asset.json";
-
 export const socialLinks = [
   { name: "GitHub", url: "https://github.com/KevinCode-cpu" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/satyam-verma-750b78379" },
@@ -103,6 +100,7 @@ export const projects = [
       "Docker",
     ],
     url: "https://propown-0.vercel.app/",
+    image: "/images/propown-illustration.webp",
     alt: "Conceptual aerial land plots with geographical boundaries and location markers",
   },
   {
@@ -130,6 +128,7 @@ export const projects = [
       "Docker",
     ],
     url: "https://jaadu-0.vercel.app/",
+    image: "/images/jaadu-illustration.webp",
     alt: "Conceptual knowledge orchestration network connecting documents and database nodes",
   },
   {
@@ -156,6 +155,7 @@ export const projects = [
       "Supabase",
     ],
     url: "https://deproxy-main.streamlit.app/",
+    image: "/images/deproxy-illustration.webp",
     alt: "Conceptual university classroom with subtle facial landmarks and voice verification",
   },
   {
@@ -181,6 +181,7 @@ export const projects = [
       "REST APIs",
     ],
     url: "https://link-list-beta.vercel.app/",
+    image: "/images/linklist-illustration.webp",
     alt: "Conceptual connected neighborhood with local professional service providers",
   },
   {
@@ -207,6 +208,7 @@ export const projects = [
       "SQLite",
     ],
     url: "https://fitbuddy-ai-coach.streamlit.app/",
+    image: "/images/fitbuddy-illustration.webp",
     alt: "Conceptual athlete exercising with skeletal pose landmarks and joint angle visualization",
   },
 ];
@@ -218,7 +220,7 @@ export const resumeOptions = [
     tag: "SDE",
     description: "Backend, full stack & software development roles.",
     file: "Satyam_Verma_SDE_Resume.pdf",
-    url: sdeResume.url,
+    url: "/resumes/Satyam_Verma_SDE_Resume.pdf",
   },
   {
     id: "aiml",
@@ -226,6 +228,6 @@ export const resumeOptions = [
     tag: "AIML",
     description: "Machine learning, computer vision & generative AI roles.",
     file: "Satyam_Verma_AIML_Resume.pdf",
-    url: aimlResume.url,
+    url: "/resumes/Satyam_Verma_AIML_Resume.pdf",
   },
 ];
