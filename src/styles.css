@@ -240,10 +240,10 @@ h4 {
   left: 0;
   right: 0;
   z-index: 50;
-  background: color-mix(in oklch, var(--background) 82%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
+  background: transparent;
   border-bottom: 1px solid transparent;
   transition:
+    background-color 0.35s,
     border-color 0.35s,
     box-shadow 0.35s;
 }
@@ -1295,8 +1295,13 @@ a svg {
   }
   .mobile-nav {
     display: block;
-    overflow: hidden;
-    border-top: 1px solid var(--border);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--background);
+    border-block: 1px solid var(--border);
+    box-shadow: 0 24px 40px -30px color-mix(in oklch, var(--foreground) 50%, transparent);
   }
   .mobile-nav-inner {
     display: flex;
@@ -1539,6 +1544,8 @@ li {
   white-space: nowrap;
 }
 .site-header.scrolled {
+  background: color-mix(in oklch, var(--background) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
   border-bottom-color: var(--border);
   box-shadow: 0 10px 30px -24px color-mix(in oklch, var(--foreground) 45%, transparent);
 }
@@ -1976,4 +1983,8 @@ a:focus-visible .arrow-swap svg:last-child {
   .availability > span::after {
     display: none;
   }
+}
+section[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
 }

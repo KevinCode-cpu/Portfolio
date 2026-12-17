@@ -681,9 +681,28 @@ export default function Portfolio() {
     window.setTimeout(() => setCopied(false), 2200);
   }
 
+  // In-page links scroll here rather than through a URL hash change, so the scroll is never
+  // interrupted by the router restoring a saved position.
+  function onAnchorClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    const id = link?.getAttribute("href")?.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    requestAnimationFrame(() => {
+      if (id === "home") window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
+  }
+
   const heroState = loaded ? "show" : "hidden";
   return (
-    <div className="portfolio">
+    <div className="portfolio" onClick={onAnchorClick}>
       <noscript>
         <style>{`[data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}.loader{display:none!important}`}</style>
       </noscript>
@@ -710,7 +729,7 @@ export default function Portfolio() {
         Skip to content
       </a>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
-      <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
+      <header className={`site-header ${scrolled || menu ? "scrolled" : ""}`}>
         <div className="header-inner">
           <a href="#home" className="wordmark" aria-label="Satyam Verma home">
             <span className="monogram">
@@ -770,9 +789,9 @@ export default function Portfolio() {
               id="mobile-nav"
               className="mobile-nav"
               aria-label="Mobile navigation"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
+              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+              exit={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
               transition={{ duration: reduced ? 0 : 0.34, ease }}
             >
               <div className="mobile-nav-inner">
